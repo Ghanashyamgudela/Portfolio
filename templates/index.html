@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- About Me -->
+<div class=" mb-5" data-aos="fade-up">
+    <h1 class="fw-bold text-center">{{ name }}</h1>
+    <p class="lead text-muted text-center">{{ degree }}</p>
+    <h2 class="mb-3 text-center">About Me...</h2>
+    <p>Hello! I am a Python Full Stack Trainee with a strong foundation in Electrical and Electronics Engineering, driven by a passion for designing and developing efficient, scalable, and innovative software solutions. I am currently enhancing my skills through Codegnan, where I focus on Python, JavaScript, HTML, CSS, SQL, and modern full-stack development practices..</p>
+<p>Over the course of my training and internships, I have gained practical experience in developing real-world applications and understanding industry-standard workflows:</p>
+<ul>
+    <li>
+        Python Developer Intern at PANTECH E-Learning: I contributed to building dynamic and interactive web applications, working on backend development with Python and creating Flask APIs, and implementing database-driven solutions. This internship helped me gain hands-on experience in solving real-world software challenges and improved my coding efficiency and debugging skills.
+    </li>
+    <li>
+        Cloud Services Intern at TalentShine: I gained exposure to cloud technologies, deployment strategies, and scalable application design. I learned to integrate cloud services into applications, manage server-side resources, and understand best practices for deploying web applications in real-world environments.
+    </li>
+</ul>
+<p>In addition to my internships, I have worked on various projects that demonstrate my problem-solving ability and creativity. I enjoy developing responsive web applications, implementing backend solutions, and creating tools that can make processes easier and more efficient. My work emphasizes clean code, user-friendly interfaces, and practical functionality.</p>
+<p>I actively pursue learning beyond formal training by participating in hackathons, contributing to open-source projects, and completing online certifications. This continuous learning mindset ensures I stay updated with emerging technologies and modern development practices.</p>
+<p>My technical skill set includes Python, JavaScript, HTML, CSS, SQL, Git/GitHub, and familiarity with cloud services. I am comfortable working in collaborative environments, following Agile methodologies, and implementing solutions that balance performance, security, and scalability.</p>
+<p>My career objective is to secure a challenging role as a Software Engineer, where I can contribute to impactful projects, apply my technical expertise, continuously learn new technologies, and grow into a highly skilled full-stack developer. I am eager to bring my creativity, problem-solving mindset, and dedication to a forward-thinking organization that values innovation and collaboration.</p>
+<p>I believe that technology is a powerful tool to create meaningful solutions, and I am passionate about being at the forefront of building software that makes a difference.</p></div>
+
+<!-- Skills -->
+<h2 class="mb-3" id="skills" data-aos="fade-right">Skills</h2>
+<div class="d-flex flex-wrap gap-2 mb-5" data-aos="zoom-in">
+    {% for skill in skills %}
+    <span class="badge bg-primary fs-6">{{ skill }}</span>
+    {% endfor %}
+</div>
+
+<!-- Projects -->
+<h2 class="mb-3" id="projects" data-aos="fade-left">Projects</h2>
+<div class="row g-4 mb-5">
+    {% for project in projects %}
+    <div class="col-md-6" data-aos="flip-left">
+        <div class="card shadow-lg h-100 border-0" style="border-radius: 15px;">
+            <div class="card-body">
+                <h5 class="card-title fw-bold">{{ project.title }}</h5>
+                <p class="card-text text-muted">{{ project.desc }}</p>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Contact Form -->
+<h2 class="mb-3" id="contact" data-aos="fade-up">Contact Me</h2>
+<form action="{{ url_for('contact') }}" method="POST" class="p-4 shadow rounded bg-light" data-aos="fade-left">
+    <div class="mb-3">
+        <input type="text" name="name" class="form-control" placeholder="Your Name" required>
+    </div>
+    <div class="mb-3">
+        <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+    </div>
+    <div class="mb-3">
+        <textarea name="message" class="form-control" placeholder="Your Message" rows="4" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Send Message</button>
+</form>
+
+<!-- Flash Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} mt-3">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+{% endblock %}

@@ -1,0 +1,13 @@
+body {
+    background: linear-gradient(120deg, #f8f9fa, #e9ecef);
+    scroll-behavior: smooth;
+}
+.card {
+    transition: transform 0.2s ease-in-out;
+}
+.card:hover {
+    transform: scale(1.03);
+}
+section {
+    margin-bottom: 50px;
+}
